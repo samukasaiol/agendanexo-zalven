@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexo - O Fim da Agenda Bagunçada</title>
+    <meta name="description" content="Pare de ser escravo do WhatsApp. O Sistema Nexo automatiza seus agendamentos, recupera clientes e organiza suas finanças com um pagamento único. Sem mensalidades.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Alpine.js para interatividade (Carrossel, Navbar) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .brand-gradient { background: linear-gradient(90deg, #6366F1, #8B5CF6, #EC4899); }
+        .brand-gradient-text { background: linear-gradient(90deg, #6366F1, #8B5CF6, #EC4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-bg { background-color: #111827; color: white; background-image: radial-gradient(#6366f133 1px, transparent 1px); background-size: 20px 20px; }
+        .section-title { font-size: 2.5rem; font-weight: 900; line-height: 1.2; text-transform: uppercase;}
+        @media (min-width: 768px) { .section-title { font-size: 4rem; } }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-900" x-data="{ scrolled: false }" @scroll.window="scrolled = (window.scrollY > 50)">
+
+    <!-- NAVBAR FIXO E TRANSLÚCIDO -->
+    <nav :class="scrolled ? 'bg-white/80 backdrop-blur-sm shadow-lg' : 'bg-transparent'" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 max-w-7xl">
+            <div class="flex justify-between items-center h-20">
+                <a href="#" class="flex items-center gap-2">
+                    <div class="p-2 rounded-full brand-gradient text-white"><i class="bi bi-rocket-takeoff-fill"></i></div>
+                    <span class="font-bold text-xl" :class="scrolled ? 'text-gray-800' : 'text-white'">Agenda Nexo</span>
+                </a>
+                <a href="#pricing" class="hidden md:inline-block bg-white text-gray-800 font-bold rounded-lg px-6 py-2 shadow-md hover:bg-gray-200 transition-colors">
+                    Ver Preço
+                </a>
+                <a href="SEU_LINK_WHATSAPP_AQUI" target="_blank" class="md:hidden brand-gradient text-white font-bold rounded-full w-10 h-10 flex items-center justify-center shadow-lg">
+                    <i class="bi bi-whatsapp"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-bg py-20 md:py-32">
+        <div class="container mx-auto px-6 max-w-7xl">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-5/12 text-center md:text-left">
+                    <h1 class="text-4xl md:text-6xl font-black leading-tight">SUA AGENDA VIROU SEU <span class="brand-gradient-text">SEGUNDO EMPREGO?</span></h1>
+                    <p class="mt-6 text-lg text-gray-300">Chega de perder noites de sono respondendo "tem horário?", de controlar finanças em cadernos e de ver clientes sumindo sem deixar rastros.</p>
+                    <p class="mt-4 text-xl font-semibold text-white">Assuma o controle com o único sistema que você compra <span class="underline decoration-pink-500 decoration-4">uma vez</span> e é seu <span class="underline decoration-pink-500 decoration-4">para sempre</span>.</p>
+                    <a href="#pricing" class="mt-8 inline-block brand-gradient text-white font-bold text-lg rounded-lg px-10 py-4 shadow-lg hover:shadow-pink-500/50 transition-all duration-300 transform hover:scale-105">
+                        <i class="bi bi-rocket-takeoff-fill mr-2"></i> DESTRAVAR MEU NEGÓCIO AGORA
+                    </a>
+                </div>
+                <div class="md:w-7/12 mt-10 md:mt-0">
+                    <div class="relative">
+                        <!-- USE SEUS PRINTS AQUI -->
+                        <img src="https://i.imgur.com/wVZaBXT.png" alt="Painel do Nexo" class="rounded-2xl shadow-2xl transform md:rotate-3 border-4 border-white/10">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO "PARA QUEM É O NEXO" - VERSÃO EXPANDIDA -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6 max-w-7xl">
+            <div class="text-center">
+                <h2 class="text-3xl md:text-4xl font-bold">Para quem é o <span class="brand-gradient-text">Nexo?</span></h2>
+                <p class="text-lg text-gray-600 mt-4 max-w-3xl mx-auto">Se você vende seu tempo, o Nexo foi projetado para multiplicá-lo. Perfeito para profissionais que vivem de agendamentos.</p>
+            </div>
+
+            <div class="mt-16 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-8 text-center">
+                
+                <!-- Item 1: Barbearia -->
+                <div class="flex flex-col items-center p-4 transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="bg-gray-200 rounded-full p-5 mb-4 shadow-inner"><i class="bi bi-scissors text-4xl text-gray-700"></i></div>
+                    <h3 class="font-semibold text-lg">Barbeiros</h3>
+                </div>
+
+                <!-- Item 2: Salão/Estética -->
+                <div class="flex flex-col items-center p-4 transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="bg-pink-100 rounded-full p-5 mb-4 shadow-inner"><i class="bi bi-brush-fill text-4xl text-pink-600"></i></div>
+                    <h3 class="font-semibold text-lg">Esteticistas</h3>
+                </div>
+
+                <!-- Item 3: Manicure -->
+                <div class="flex flex-col items-center p-4 transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="bg-red-100 rounded-full p-5 mb-4 shadow-inner"><i class="bi bi-gem text-4xl text-red-600"></i></div>
+                    <h3 class="font-semibold text-lg">Manicures</h3>
+                </div>
+
+                <!-- Item 4: Terapeutas -->
+                <div class="flex flex-col items-center p-4 transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="bg-green-100 rounded-full p-5 mb-4 shadow-inner"><i class="bi bi-heart-pulse-fill text-4xl text-green-600"></i></div>
+                    <h3 class="font-semibold text-lg">Terapeutas</h3>
+                </div>
+
+                <!-- Item 5: Personal Trainers -->
+                <div class="flex flex-col items-center p-4 transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="bg-yellow-100 rounded-full p-5 mb-4 shadow-inner"><i class="bi bi-person-arms-up text-4xl text-yellow-600"></i></div>
+                    <h3 class="font-semibold text-lg">Personais</h3>
+                </div>
+                
+                <!-- Item 6: Tatuadores -->
+                <div class="flex flex-col items-center p-4 transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="bg-slate-200 rounded-full p-5 mb-4 shadow-inner"><i class="bi bi-pen-fill text-4xl text-slate-600"></i></div>
+                    <h3 class="font-semibold text-lg">Tatuadores</h3>
+                </div>
+                
+                <!-- Item 7: Fisioterapeutas -->
+                <div class="flex flex-col items-center p-4 transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="bg-sky-100 rounded-full p-5 mb-4 shadow-inner"><i class="bi bi-bandaid-fill text-4xl text-sky-600"></i></div>
+                    <h3 class="font-semibold text-lg">Fisioterapeutas</h3>
+                </div>
+
+                <!-- Item 8: Nutricionistas -->
+                <div class="flex flex-col items-center p-4 transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="bg-lime-100 rounded-full p-5 mb-4 shadow-inner"><i class="bi bi-apple text-4xl text-lime-600"></i></div>
+                    <h3 class="font-semibold text-lg">Nutricionistas</h3>
+                </div>
+
+                <!-- Item 9: Psicólogos -->
+                <div class="flex flex-col items-center p-4 transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="bg-purple-100 rounded-full p-5 mb-4 shadow-inner"><i class="bi bi-chat-quote-fill text-4xl text-purple-600"></i></div>
+                    <h3 class="font-semibold text-lg">Psicólogos</h3>
+                </div>
+                
+                <!-- Item 10: Coaches -->
+                <div class="flex flex-col items-center p-4 transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="bg-orange-100 rounded-full p-5 mb-4 shadow-inner"><i class="bi bi-graph-up text-4xl text-orange-600"></i></div>
+                    <h3 class="font-semibold text-lg">Coaches</h3>
+                </div>
+
+                <!-- Item 11: Fotógrafos -->
+                <div class="flex flex-col items-center p-4 transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="bg-cyan-100 rounded-full p-5 mb-4 shadow-inner"><i class="bi bi-camera-fill text-4xl text-cyan-600"></i></div>
+                    <h3 class="font-semibold text-lg">Fotógrafos</h3>
+                </div>
+
+                <!-- Item 12: Eletricistas/Encanadores -->
+                <div class="flex flex-col items-center p-4 transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="bg-amber-100 rounded-full p-5 mb-4 shadow-inner"><i class="bi bi-tools text-4xl text-amber-600"></i></div>
+                    <h3 class="font-semibold text-lg">Prest. de Serviços</h3>
+                </div>
+
+            </div>
+            
+            <div class="mt-16 text-center bg-gray-100/80 p-8 rounded-2xl border">
+                <p class="font-bold text-2xl text-gray-800">E qualquer outro profissional que precise de uma agenda inteligente.</p>
+                <p class="text-gray-600 mt-2 text-lg">Graças à sua flexibilidade, você pode cadastrar qualquer tipo de serviço, com qualquer duração e preço. O Nexo se adapta ao seu negócio, e não o contrário.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DA DOR - AGORA COM VIDA -->
+    <section class="py-20">
+        <div class="container mx-auto px-6 max-w-5xl text-center">
+            <h2 class="text-3xl md:text-4xl font-bold">Se você é autônomo, provavelmente vive <span class="brand-gradient-text">apagando incêndios...</span></h2>
+            <p class="text-gray-600 mt-4 text-lg">... e cada um deles te custa dinheiro, tempo e paz de espírito.</p>
+            <div class="mt-16 grid md:grid-cols-3 gap-8 text-left">
+                <!-- Card 1 com Animação -->
+                <div class="bg-white p-8 rounded-2xl shadow-xl transform hover:-translate-y-2 transition-transform duration-300 animate-on-scroll">
+                    <p class="text-5xl mb-4">🤯</p>
+                    <h3 class="font-bold text-2xl mb-3">O Caos do WhatsApp</h3>
+                    <p class="text-gray-600">Sua vida pessoal e profissional viraram uma coisa só. Você não é recepcionista, mas passa o dia respondendo "tem horário?".</p>
+                </div>
+                <!-- Card 2 com Animação -->
+                <div class="bg-white p-8 rounded-2xl shadow-xl transform hover:-translate-y-2 transition-transform duration-300 animate-on-scroll">
+                    <p class="text-5xl mb-4">💸</p>
+                    <h3 class="font-bold text-2xl mb-3">O Buraco Negro Financeiro</h3>
+                    <p class="text-gray-600">Você trabalha sem parar, mas o dinheiro some. Sem saber seu lucro real, você está pilotando às cegas, torcendo para não bater.</p>
+                </div>
+                <!-- Card 3 com Animação -->
+                <div class="bg-white p-8 rounded-2xl shadow-xl transform hover:-translate-y-2 transition-transform duration-300 animate-on-scroll">
+                    <p class="text-5xl mb-4">👻</p>
+                    <h3 class="font-bold text-2xl mb-3">Clientes "Fantasma"</h3>
+                    <p class="text-gray-600">Aquele cliente fiel que sumiu. Aquele que esqueceu do horário. Cada um é um buraco na sua agenda e no seu faturamento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- APRESENTAÇÃO DA SOLUÇÃO -->
+    <section class="py-24 bg-gray-900 text-white">
+        <div class="container mx-auto px-6 max-w-5xl text-center">
+            <h2 class="section-title">EXISTE UM JEITO MELHOR.</h2>
+            <p class="text-2xl mt-4 text-gray-300">Nós criamos a <span class="font-bold brand-gradient-text">Agenda Nexo</span> para ser o cérebro do seu negócio, para que você possa focar no que faz de melhor: <span class="underline decoration-pink-500">seu talento</span>.</p>
+            <p class="mt-8 text-lg text-gray-400">O Nexo é um sistema completo que vive dentro da sua própria conta Google. Seguro, poderoso e, o mais importante, 100% seu. Ele automatiza as tarefas chatas para você poder respirar, planejar e lucrar mais.</p>
+            <a href="#pricing" class="mt-8 inline-block brand-gradient font-bold text-lg rounded-lg px-10 py-4 shadow-lg hover:shadow-pink-500/50 transition-all duration-300 transform hover:scale-105">
+                VER A OFERTA (PAGAMENTO ÚNICO)
+            </a>
+        </div>
+    </section>
+    
+    <!-- SEÇÃO DE FUNCIONALIDADES COMPLETA E DETALHADA -->
+<section id="funcionalidades" class="py-24 bg-white">
+    <div class="container mx-auto px-6 max-w-6xl">
+        <div class="text-center mb-20">
+            <h2 class="section-title">Um ecossistema completo para <span class="brand-gradient-text">dominar seu negócio.</span></h2>
+            <p class="text-gray-600 mt-4 text-lg max-w-3xl mx-auto">Cada detalhe do Nexo foi desenhado para eliminar tarefas manuais, te dar clareza total e aumentar seu faturamento.</p>
+        </div>
+
+        <!-- FUNCIONALIDADE 1: Agenda do Dia -->
+        <div class="flex flex-col md:flex-row items-center gap-12 md:gap-16 mb-24 animate-on-scroll">
+            <div class="md:w-1/2">
+                <div class="text-sm font-bold uppercase brand-gradient-text">OPERAÇÃO DIÁRIA</div>
+                <h3 class="text-3xl lg:text-4xl font-bold mt-2">Sua Central de Comando com 1 Clique</h3>
+                <p class="text-gray-600 mt-4 text-lg">A "Agenda do Dia" é sua ferramenta de guerra. Com um clique, você faz check-in, finaliza um atendimento (registrando o pagamento como 'Pago' ou 'Pendente'), cancela e marca quem não compareceu. Simples, rápido e no seu celular.</p>
+            </div>
+            <div class="md:w-1/2">
+                <img src="https://i.imgur.com/jvOgtfS.png" alt="Tela da Agenda do Dia" class="rounded-2xl shadow-xl transform hover:scale-105 transition-transform duration-300">
+            </div>
+        </div>
+
+        <!-- FUNCIONALIDADE 2: Agendamento do Cliente (Invertido) -->
+        <div class="flex flex-col md:flex-row-reverse items-center gap-12 md:gap-16 mb-24 animate-on-scroll">
+            <div class="md:w-1/2">
+                <div class="text-sm font-bold uppercase brand-gradient-text">AQUISIÇÃO DE CLIENTES</div>
+                <h3 class="text-3xl lg:text-4xl font-bold mt-2">Seu Recepcionista Virtual 24h</h3>
+                <p class="text-gray-600 mt-4 text-lg">Sua página de agendamento personalizada permite que clientes agendem sozinhos, a qualquer hora, escolhendo o serviço e o profissional. O sistema impede agendamentos duplos e respeita seu almoço e seus bloqueios automaticamente.</p>
+            </div>
+            <div class="md:w-1/2">
+                <img src="https://i.imgur.com/HObXIN5.png" alt="Página de agendamento do cliente" class="rounded-2xl shadow-xl transform hover:scale-105 transition-transform duration-300">
+            </div>
+        </div>
+
+        <!-- FUNCIONALIDADE 3: Relatórios e Dashboard -->
+        <div class="flex flex-col md:flex-row items-center gap-12 md:gap-16 mb-24 animate-on-scroll">
+            <div class="md:w-1/2">
+                <div class="text-sm font-bold uppercase brand-gradient-text">INTELIGÊNCIA DE NEGÓCIOS</div>
+                <h3 class="text-3xl lg:text-4xl font-bold mt-2">O GPS Financeiro do Seu Negócio</h3>
+                <p class="text-gray-600 mt-4 text-lg">Acabe com o "achismo". Saiba com precisão seu faturamento bruto, suas despesas e seu lucro líquido. Veja gráficos que mostram seus serviços mais rentáveis, a performance da equipe e quem são seus clientes mais valiosos.</p>
+            </div>
+            <div class="md:w-1/2">
+                <img src="https://i.imgur.com/ENdVERn.png" alt="Tela de Relatórios" class="rounded-2xl shadow-xl transform hover:scale-105 transition-transform duration-300">
+            </div>
+        </div>
+
+        <!-- FUNCIONALIDADE 4: Automações (Invertido) -->
+        <div class="flex flex-col md:flex-row-reverse items-center gap-12 md:gap-16 mb-24 animate-on-scroll">
+            <div class="md:w-1/2">
+                <div class="text-sm font-bold uppercase brand-gradient-text">MARKETING AUTOMÁTICO</div>
+                <h3 class="text-3xl lg:text-4xl font-bold mt-2">Sua Máquina de Retenção e Vendas</h3>
+                <p class="text-gray-600 mt-4 text-lg">Configure uma vez e deixe o Nexo trabalhar. Ele envia e-mails de aniversário, busca clientes "sumidos" com uma oferta e pede feedback após o atendimento. É a sua máquina de relacionamento, rodando 24/7.</p>
+            </div>
+            <div class="md:w-1/2">
+                <img src="https://i.imgur.com/KTWkGkr.png" alt="Tela de Automações" class="rounded-2xl shadow-xl transform hover:scale-105 transition-transform duration-300">
+            </div>
+        </div>
+        
+        <!-- FUNCIONALIDADE 5: Controle da Agenda -->
+        <div class="flex flex-col md:flex-row items-center gap-12 md:gap-16 mb-24 animate-on-scroll">
+            <div class="md:w-1/2">
+                <div class="text-sm font-bold uppercase brand-gradient-text">CONTROLE TOTAL</div>
+                <h3 class="text-3xl lg:text-4xl font-bold mt-2">Sua Agenda, Suas Regras</h3>
+                <p class="text-gray-600 mt-4 text-lg">Defina seus horários de trabalho, crie bloqueios fixos para o almoço e bloqueie horários manualmente para imprevistos. O sistema também te protege, permitindo que você defina a antecedência mínima para um cliente poder agendar.</p>
+            </div>
+            <div class="md:w-1/2">
+                <img src="https://i.imgur.com/OfoRtGn.png" alt="Tela de Configurações" class="rounded-2xl shadow-xl transform hover:scale-105 transition-transform duration-300">
+            </div>
+        </div>
+
+        <!-- FUNCIONALIDADE 6: Fidelidade e Portal do Cliente (Invertido) -->
+        <div class="flex flex-col md:flex-row-reverse items-center gap-12 md:gap-16 animate-on-scroll">
+            <div class="md:w-1/2">
+                <div class="text-sm font-bold uppercase brand-gradient-text">RELACIONAMENTO COM O CLIENTE</div>
+                <h3 class="text-3xl lg:text-4xl font-bold mt-2">Transforme Clientes em Fãs</h3>
+                <p class="text-gray-600 mt-4 text-lg">Recompense seus clientes mais fiéis com um programa de pontos automático. E dê a eles um portal exclusivo onde podem fazer login para ver seu histórico, saldo de pontos e se sentirem parte do seu negócio.</p>
+            </div>
+            <div class="md:w-1/2">
+                <img src="https://i.imgur.com/Ew4xxgk.png" alt="Portal do Cliente" class="rounded-2xl shadow-xl transform hover:scale-105 transition-transform duration-300">
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- NOVA SEÇÃO: O QUE VOCÊ RECEBE -->
+<section class="py-24">
+    <div class="container mx-auto px-6 max-w-5xl">
+        <div class="text-center mb-16">
+            <h2 class="section-title">Acesso Imediato ao seu <span class="brand-gradient-text">Kit de Controle.</span></h2>
+            <p class="text-gray-600 mt-4 text-lg">Assim que sua compra for aprovada, você recebe acesso instantâneo a tudo que precisa para começar a transformar seu negócio.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 items-start">
+            
+            <!-- Coluna da Esquerda: O Produto Principal -->
+            <div class="bg-white p-8 rounded-2xl shadow-xl border-t-4 border-indigo-500 animate-on-scroll">
+                <div class="text-4xl brand-gradient-text mb-4"><i class="bi bi-box-fill"></i></div>
+                <h3 class="text-2xl font-bold mb-3">Seu Sistema Nexo Vitalício</h3>
+                <p class="text-gray-600 mb-4">Você recebe o link para criar sua cópia pessoal e 100% sua do sistema Nexo. É seu para sempre. Sem logos de outras empresas, sem limitações. Controle total.</p>
+                <ul class="space-y-2 text-gray-700">
+                    <li class="flex items-center"><i class="bi bi-check-circle-fill text-green-500 mr-3"></i>Acesso vitalício, pagamento único.</li>
+                    <li class="flex items-center"><i class="bi bi-check-circle-fill text-green-500 mr-3"></i>Roda na sua própria conta Google.</li>
+                    <li class="flex items-center"><i class="bi bi-check-circle-fill text-green-500 mr-3"></i>Dados 100% privados e seguros.</li>
+                </ul>
+            </div>
+            
+            <!-- Coluna da Direita: Os Bônus e Suporte -->
+            <div class="space-y-8">
+                <!-- Card Bônus 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg flex items-start gap-4 animate-on-scroll" style="animation-delay: 0.2s;">
+                    <div class="text-3xl text-indigo-500 mt-1"><i class="bi bi-play-circle-fill"></i></div>
+                    <div>
+                        <h4 class="font-bold text-xl">Área de Membros com Tutoriais</h4>
+                        <p class="text-gray-600">Um portal exclusivo com vídeos curtos e diretos que te ensinam a configurar e usar cada funcionalidade do Nexo. Do zero ao mestre em minutos.</p>
+                    </div>
+                </div>
+
+                <!-- Card Bônus 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg flex items-start gap-4 animate-on-scroll" style="animation-delay: 0.4s;">
+                    <div class="text-3xl text-indigo-500 mt-1"><i class="bi bi-headset"></i></div>
+                    <div>
+                        <h4 class="font-bold text-xl">Suporte Prioritário por 1 Ano</h4>
+                        <p class="text-gray-600">Encontrou um problema? Tem uma dúvida? Você terá acesso ao nosso canal de suporte por e-mail, com respostas rápidas para garantir que seu negócio nunca pare.</p>
+                    </div>
+                </div>
+
+                <!-- Card Bônus 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg flex items-start gap-4 animate-on-scroll" style="animation-delay: 0.6s;">
+                    <div class="text-3xl text-indigo-500 mt-1"><i class="bi bi-file-earmark-pdf-fill"></i></div>
+                    <div>
+                        <h4 class="font-bold text-xl">Guias Rápidos em PDF</h4>
+                        <p class="text-gray-600">Receba o PDF de Boas-Vindas e o Guia de Início Rápido. Perfeitos para imprimir ou consultar a qualquer momento, sem precisar assistir a um vídeo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NOVA SEÇÃO: BÔNUS ESPECIAL -->
+<section class="py-24 bg-gray-900 text-white">
+    <div class="container mx-auto px-6 max-w-5xl">
+        <div class="text-center mb-12">
+            <p class="font-bold uppercase tracking-wider brand-gradient-text">BÔNUS DE AÇÃO RÁPIDA</p>
+            <h2 class="section-title mt-4">E ainda não acabou...</h2>
+            <p class="text-gray-300 mt-4 text-lg max-w-3xl mx-auto">Comprando <span class="font-bold text-yellow-300 underline decoration-yellow-300">HOJE</span>, você recebe acesso instantâneo ao nosso guia exclusivo:</p>
+        </div>
+
+        <div class="flex flex-col md:flex-row items-center gap-12 bg-gray-800/50 border border-white/10 rounded-2xl p-8 md:p-12 backdrop-blur-sm animate-on-scroll">
+            
+            <!-- Imagem do Bônus (ex: capa de um e-book) -->
+            <div class="md:w-1/3">
+                <!-- SUBSTITUA PELA IMAGEM DA CAPA DO SEU GUIA -->
+                <img src="https://i.imgur.com/PaKDkSg.png" alt="Capa do Guia Máquina de Clientes" class="rounded-lg shadow-2xl transform -rotate-3 hover:rotate-0 hover:scale-105 transition-transform duration-300">
+            </div>
+
+            <!-- Descrição do Bônus -->
+            <div class="md:w-2/3">
+                <h3 class="text-3xl lg:text-4xl font-bold">Guia Rápido: "Sua Primeira Máquina de Clientes"</h3>
+                <p class="text-gray-300 mt-4 text-lg">De nada adianta ter a agenda mais organizada do mundo se ela estiver vazia. Neste guia em PDF, direto ao ponto, você vai aprender:</p>
+                <ul class="space-y-3 mt-6 text-gray-200">
+                    <li class="flex items-start">
+                        <i class="bi bi-check-circle-fill text-green-400 mt-1 mr-3"></i>
+                        <span>O segredo para uma <strong>Bio de Instagram que atrai seguidores qualificados</strong> e os transforma em clientes.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="bi bi-check-circle-fill text-green-400 mt-1 mr-3"></i>
+                        <span><strong>3 tipos de posts fáceis de fazer</strong> que geram desejo pelo seu serviço (mesmo que você odeie aparecer).</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="bi bi-check-circle-fill text-green-400 mt-1 mr-3"></i>
+                        <span>Como usar os <strong>Stories do Instagram para criar urgência</strong> e preencher buracos na sua agenda de última hora.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="bi bi-check-circle-fill text-green-400 mt-1 mr-3"></i>
+                        <span>A única mensagem que você precisa mandar para <strong>reativar clientes antigos</strong> pelo WhatsApp, sem parecer desesperado(a).</span>
+                    </li>
+                </ul>
+                <p class="mt-6 text-xl font-semibold">Este guia sozinho vale o investimento no Nexo. E hoje, ele é seu, <span class="bg-yellow-300 text-gray-900 px-2 py-1 rounded">DE GRAÇA.</span></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- CARROSSEL DE IMAGENS MAGNÍFICO -->
+    <section class="py-24" x-data="{ activeSlide: 0, slides: [
+        'https://i.imgur.com/b4gmWxT.png', 
+        'https://i.imgur.com/4B8UCsx.png', 
+        'https://i.imgur.com/VdH6kWN.png',
+        'https://i.imgur.com/R8LYyfE.png'
+    ] }">
+        <div class="container mx-auto px-6 max-w-6xl text-center">
+            <h2 class="section-title mb-12">Um tour visual pelo seu <span class="brand-gradient-text">novo centro de controle.</span></h2>
+            <div class="relative">
+                <!-- Imagem Principal -->
+                <template x-for="(slide, index) in slides" :key="index">
+                    <div x-show="activeSlide === index" class="transition-opacity duration-500 ease-in-out">
+                        <img :src="slide" class="rounded-xl shadow-2xl mx-auto">
+                    </div>
+                </template>
+                <!-- Botões de Navegação -->
+                <button @click="activeSlide = (activeSlide - 1 + slides.length) % slides.length" class="absolute top-1/2 left-0 md:-left-16 transform -translate-y-1/2 bg-white/50 hover:bg-white rounded-full p-2 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"></path></svg>
+                </button>
+                <button @click="activeSlide = (activeSlide + 1) % slides.length" class="absolute top-1/2 right-0 md:-right-16 transform -translate-y-1/2 bg-white/50 hover:bg-white rounded-full p-2 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO "SEM MENSALIDADES" - AGORA MAGNÍFICA -->
+    <section class="py-24 bg-gray-900 text-white">
+        <div class="container mx-auto px-6 max-w-4xl text-center">
+            <h2 class="section-title">A matemática que seu concorrente <span class="brand-gradient-text">reza para você não fazer.</span></h2>
+            <p class="text-lg text-gray-400 mt-4">Pagar mensalidade é como encher um balde furado. Você paga, paga, e no final, o balde nunca é seu.</p>
+            <div class="mt-12 grid md:grid-cols-2 gap-8 items-stretch">
+                <!-- O Modelo Tradicional -->
+                <div class="border-2 border-red-500/50 p-8 rounded-2xl text-left bg-gray-800/20">
+                    <h3 class="font-bold text-2xl text-red-400">O Modelo de "Aluguel"</h3>
+                    <p class="text-gray-400 mt-2">Sistemas tradicionais te prendem com taxas mensais.</p>
+                    <div class="mt-6 space-y-4">
+                        <p>Taxa Média de Mercado: <span class="font-bold text-white text-lg">R$ 200/mês</span></p>
+                        <p>Custo em 1 Ano: <span class="font-bold text-white text-2xl">R$ 2.400</span></p>
+                        <p>Custo em 3 Anos: <span class="font-bold text-3xl text-red-400">R$ 7.200</span></p>
+                    </div>
+                    <p class="mt-6 text-sm text-red-300/70"><i class="bi bi-exclamation-triangle-fill"></i> Se você parar de pagar, perde acesso a TUDO. Seus dados ficam reféns.</p>
+                </div>
+                <!-- O Modelo Nexo -->
+                <div class="brand-gradient p-8 rounded-2xl text-left shadow-2xl shadow-indigo-500/50">
+                    <p class="text-sm font-bold uppercase tracking-wider">A REVOLUÇÃO</p>
+                    <h3 class="font-bold text-3xl">O Modelo de Propriedade</h3>
+                    <p class="text-indigo-100 mt-2">Com o Nexo, você é o dono. Ponto final.</p>
+                    <div class="mt-6 space-y-4">
+                        <p>Acesso Vitalício: <span class="font-bold text-white text-lg">R$ 297</span></p>
+                        <p>Custo em 1 Ano: <span class="font-bold text-white text-2xl">R$ 297</span></p>
+                        <p>Custo em 3 Anos: <span class="font-bold text-3xl">R$ 297</span></p>
+                    </div>
+                    <p class="mt-6 text-lg font-bold bg-white/20 p-4 rounded-lg">Sua economia em 3 anos: R$ 6.903!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- SEÇÃO DE PREÇO COM URGÊNCIA E ESCASSEZ -->
+    <section id="pricing" class="py-24 hero-bg">
+        <div class="container mx-auto px-6 max-w-3xl text-center">
+            <h2 class="section-title text-white">Sua chance de ter <span class="brand-gradient-text">TUDO isso. Para sempre.</span></h2>
+            <p class="text-gray-300 mt-4 text-lg">Por que pagar R$2.400+ por ano em aluguel, se você pode ser o dono da ferramenta?</p>
+            
+            <div class="bg-white text-gray-900 rounded-xl shadow-2xl p-8 mt-10 max-w-lg mx-auto transform hover:scale-105 transition-transform duration-300">
+                <p class="font-bold text-indigo-600 uppercase">Oferta Exclusiva de Lançamento</p>
+                
+                <!-- CONTADOR REGRESSIVO -->
+                <div id="countdown" class="text-2xl md:text-4xl font-bold my-4"></div>
+
+                <p class="text-xl mt-4">De <span class="line-through text-red-500">R$ 297</span> por um pagamento único de:</p>
+                <p class="text-7xl font-black brand-gradient-text my-2">R$ 497</p>
+                <p class="font-semibold text-lg">ou em até 12x de R$ 29,90</p>
+                
+                <a href="SEU_LINK_DE_CHECKOUT_DA_HOTMART" class="mt-8 block w-full brand-gradient text-white font-bold text-xl rounded-lg px-8 py-5 shadow-lg hover:shadow-pink-500/50 transition-all duration-300 animate-pulse">
+                    EU QUERO O CONTROLE DO MEU NEGÓCIO AGORA!
+                </a>
+                <p class="text-xs text-gray-500 mt-3">Acesso vitalício, sem taxas escondidas.</p>
+            </div>
+            
+            <div class="mt-8 text-gray-300">
+                <p class="font-semibold"><i class="bi bi-shield-check text-green-400"></i> Risco Absolutamente Zero</p>
+                <p class="mt-1">Você tem 7 dias de garantia incondicional. Se não for a melhor agenda que você já usou, peça seu dinheiro de volta com um único e-mail.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ - QUEBRA DE OBJEÇÕES FINAL -->
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="section-title text-center mb-12">Perguntas Frequentes</h2>
+            <div class="space-y-4">
+                <!-- Pergunta 1 -->
+                <div>
+                    <h3 class="font-bold text-lg">Isso é uma assinatura mensal?</h3>
+                    <p class="text-gray-600 mt-1">Não! E nunca será. O Nexo é seu com um <strong>pagamento único.</strong> Você compra uma vez e usa para sempre, na sua própria conta Google.</p>
+                </div>
+                <hr>
+                <!-- Pergunta 2 -->
+                <div>
+                    <h3 class="font-bold text-lg">É seguro? Onde ficam meus dados?</h3>
+                    <p class="text-gray-600 mt-1">É o mais seguro possível. O sistema roda 100% dentro da sua conta Google. Seus dados de clientes e finanças nunca saem do seu ambiente. Nós não temos acesso a absolutamente nada.</p>
+                </div>
+                <hr>
+                <!-- Pergunta 3 -->
+                <div>
+                    <h3 class="font-bold text-lg">Preciso saber de programação para usar?</h3>
+                    <p class="text-gray-600 mt-1">Zero. Se você sabe seguir um vídeo-tutorial de 5 minutos, você consegue ativar o Nexo. Depois de ativado, você usará um painel web simples e intuitivo, sem nunca mais olhar para o código ou para a planilha.</p>
+                </div>
+                <hr>
+                 <!-- Pergunta 4 -->
+                 <div>
+                    <h3 class="font-bold text-lg">Funciona no meu celular?</h3>
+                    <p class="text-gray-600 mt-1">Sim! O painel de gestão foi projetado para funcionar perfeitamente tanto no computador quanto no navegador do seu celular, para você gerenciar seu negócio de qualquer lugar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // SCRIPT DO CONTADOR REGRESSIVO
+        const countdownElement = document.getElementById('countdown');
+        if (countdownElement) {
+            // Define a data final da promoção (ex: 3 dias a partir de agora)
+            let endDate = new Date().getTime() + (3 * 24 * 60 * 60 * 1000);
+
+            const countdownInterval = setInterval(function() {
+                const now = new Date().getTime();
+                const distance = endDate - now;
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                countdownElement.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+                if (distance < 0) {
+                    clearInterval(countdownInterval);
+                    countdownElement.innerHTML = "OFERTA ENCERRADA";
+                }
+            }, 1000);
+        }
+    </script>
+
+    <!-- RODAPÉ COMPLETO -->
+    <footer class="bg-gray-900 text-gray-400 py-12">
+        <div class="container mx-auto px-6 max-w-7xl">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="font-bold text-white text-lg">Agenda Nexo</h3>
+                    <p class="mt-2 text-sm">A ferramenta definitiva para autônomos que valorizam seu tempo e seu dinheiro.</p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-white text-lg">Links Rápidos</h3>
+                    <ul class="mt-2 space-y-1 text-sm">
+                        <li><a href="#pricing" class="hover:text-white">Preço</a></li>
+                        <li><a href="#funcionalidades" class="hover:text-white">Funcionalidades</a></li>
+                        
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-white text-lg">Contato & Suporte</h3>
+                    <p class="mt-2 text-sm">Dúvidas? Fale conosco!</p>
+                    <p class="text-sm font-semibold text-white">contato@zalventecnologia.com.br</p>
+                    <div class="flex gap-4 mt-4 text-2xl">
+                        <a href="#" class="hover:text-white"><i class="bi bi-instagram"></i></a>
+                        <a href="https://wa.me/5524992324310" class="hover:text-white"><i class="bi bi-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-6 text-sm text-center">
+                <p>&copy; 2025 Zalven Tecnologia. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+      // SCRIPT PARA ANIMAÇÕES DE SCROLL (efeito de "surgir")
+      document.addEventListener('DOMContentLoaded', function() {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('animate-fade-in-up');
+            }
+          });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+          observer.observe(el);
+        });
+      });
+
+      // Adicione no seu <style> ou use a configuração do Tailwind
+      // Este script precisa do CSS para a animação. Vamos adicionar isso na configuração do Tailwind.
+      // Por simplicidade, vamos usar uma pequena tag de estilo aqui.
+    </script>
+    <style>
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+    <!-- (O script do contador regressivo continua o mesmo) -->
+</body>
+</html>
